@@ -50,7 +50,7 @@ reverse_geocoder = "4"
 lopdf = "0.48"
 
 # Directory walking
-walkdir = "2"
+walkdir = "3"
 
 # TUI
 ratatui = "0.30"
