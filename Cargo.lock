@@ -1838,9 +1838,9 @@ dependencies = [
 
 [[package]]
 name = "image_hasher"
-version = "4.0.1"
+version = "4.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ab26af5522f0db1e126b9fff7ede03e60f83b81eec29ccc22681636752680b4"
+checksum = "dbe9106ac8533f0271e8ea67cca0de62d68bf5592fa3e318aa6bf73dae8551e6"
 dependencies = [
  "base64 0.23.1",
  "image",
