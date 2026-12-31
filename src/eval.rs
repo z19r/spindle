@@ -242,8 +242,10 @@ impl EvalReport {
   /// Share of files with a pre-existing folder that were filed under
   /// exactly that label. `None` when the fixture has no such files.
   pub fn reuse_rate(&self) -> Option<f64> {
-    (self.reuse_expected > 0)
-      .then(|| self.reuse_matched as f64 / self.reuse_expected as f64)
+    if self.reuse_expected == 0 {
+      return None;
+    }
+    Some(self.reuse_matched as f64 / self.reuse_expected as f64)
   }
 
   /// Single number to compare runs: grouping agreement dominates,
@@ -411,7 +413,10 @@ pub struct AltCoverage {
 impl AltCoverage {
   /// `None` when no fixture file poses the question.
   pub fn rate(&self) -> Option<f64> {
-    (self.files > 0).then(|| self.offered as f64 / self.files as f64)
+    if self.files == 0 {
+      return None;
+    }
+    Some(self.offered as f64 / self.files as f64)
   }
 }
 
